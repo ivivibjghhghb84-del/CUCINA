@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17251d">
+  <meta name="description" content="La carte de Cucina — Charaf, Marrakech.">
+  <title>La carte — Cucina, Marrakech</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --surface: #ffffff;
+      --ink: #17251d;
+      --muted: #55635a;
+      --accent: #1f4d36;
+      --border: #e2ddd3;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'DM Sans', 'Noto Sans Arabic', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .brand {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    nav a {
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+    nav a:hover { color: var(--accent); }
+    .lang-switch {
+      display: flex;
+      gap: 6px;
+    }
+    .lang-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .lang-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    main {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 40px 20px 72px;
+    }
+    .hero {
+      margin-bottom: 36px;
+    }
+    .tag {
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    h1 {
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 1rem;
+    }
+    section.category {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+    section.category h2 {
+      font-size: 1.3rem;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      color: var(--accent);
+    }
+    .item {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 14px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+    .item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .item-name {
+      font-weight: 700;
+      font-size: 1.02rem;
+      margin-bottom: 4px;
+    }
+    .item-desc {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .price {
+      font-weight: 700;
+      white-space: nowrap;
+      color: var(--ink);
+      font-size: 1rem;
+    }
+    footer {
+      text-align: center;
+      padding: 28px 20px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="index.html">C Cucina</a>
+    <nav>
+      <a href="index.html" id="nav-home">Accueil</a>
+      <a href="index.html#esprit" id="nav-spirit">Notre esprit</a>
+      <a href="menu.html" id="nav-menu">La carte</a>
+      <a href="index.html#trouver" id="nav-find">Nous trouver</a>
+    </nav>
+    <div class="lang-switch">
+      <button class="lang-btn active" onclick="setLang('fr', this)">FR</button>
+      <button class="lang-btn" onclick="setLang('en', this)">EN</button>
+      <button class="lang-btn" onclick="setLang('ar', this)">ع</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="tag" id="hero-tag">CHARAF · MARRAKECH</div>
+      <h1 id="hero-title">La carte Cucina</h1>
+      <p class="subtitle" id="hero-sub">Des plats préparés avec soin, à partager à tout moment de la journée.</p>
+    </div>
+
+    <section class="category">
+      <h2 id="cat-specialties">Spécialités & Plats</h2>
+      <div class="item">
+        <div>
+          <div class="item-name" id="p1-name">Paella aux fruits de mer</div>
+          <div class="item-desc" id="p1-desc">Riz parfumé, crevettes, calamars, moules et épices maison.</div>
+        </div>
+        <div class="price">95 DH</div>
+      </div>
+      <div class="item">
+        <div>
+          <div class="item-name" id="p2-name">Pâtes fraîches maison</div>
+          <div class="item-desc" id="p2-desc">Sauce tomate mijotée, basilic frais et parmesan.</div>
+        </div>
+        <div class="price">65 DH</div>
+      </div>
+      <div class="item">
+        <div>
+          <div class="item-name" id="p3-name">Assiette Cucina du chef</div>
+          <div class="item-desc" id="p3-desc">Sélection généreuse du jour à partager.</div>
+        </div>
+        <div class="price">85 DH</div>
+      </div>
+    </section>
+
+    <section class="category">
+      <h2 id="cat-drinks">Boissons</h2>
+      <div class="item">
+        <div>
+          <div class="item-name" id="d1-name">Jus d’orange frais pressé</div>
+          <div class="item-desc" id="d1-desc">Pressé minute à la commande.</div>
+        </div>
+        <div class="price">20 DH</div>
+      </div>
+      <div class="item">
+        <div>
+          <div class="item-name" id="d2-name">Café crème / Espresso</div>
+          <div class="item-desc" id="d2-desc">Idéal pour accompagner votre pause ou fin de repas.</div>
+        </div>
+        <div class="price">18 DH</div>
+      </div>
+      <div class="item">
+        <div>
+          <div class="item-name" id="d3-name">Eau minérale (50 cl)</div>
+          <div class="item-desc" id="d3-desc">Servie fraîche.</div>
+        </div>
+        <div class="price">10 DH</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Cucina · Charaf, Marrakech · 06 90 80 90 93 · 12:00 – 00:00</p>
+    <p>© 2026 Cucina</p>
+  </footer>
+
+  <script>
+    const translations = {
+      fr: {
+        dir: 'ltr',
+        navHome: 'Accueil',
+        navSpirit: 'Notre esprit',
+        navMenu: 'La carte',
+        navFind: 'Nous trouver',
+        heroTag: 'CHARAF · MARRAKECH',
+        heroTitle: 'La carte Cucina',
+        heroSub: 'Des plats préparés avec soin, à partager à tout moment de la journée.',
+        catSpecialties: 'Spécialités & Plats',
+        p1Name: 'Paella aux fruits de mer',
+        p1Desc: 'Riz parfumé, crevettes, calamars, moules et épices maison.',
+        p2Name: 'Pâtes fraîches maison',
+        p2Desc: 'Sauce tomate mijotée, basilic frais et parmesan.',
+        p3Name: 'Assiette Cucina du chef',
+        p3Desc: 'Sélection généreuse du jour à partager.',
+        catDrinks: 'Boissons',
+        d1Name: 'Jus d’orange frais pressé',
+        d1Desc: 'Pressé minute à la commande.',
+        d2Name: 'Café crème / Espresso',
+        d2Desc: 'Idéal pour accompagner votre pause ou fin de repas.',
+        d3Name: 'Eau minérale (50 cl)',
+        d3Desc: 'Servie fraîche.'
+      },
+      en: {
+        dir: 'ltr',
+        navHome: 'Home',
+        navSpirit: 'Our spirit',
+        navMenu: 'Menu',
+        navFind: 'Find us',
+        heroTag: 'CHARAF · MARRAKECH',
+        heroTitle: 'Cucina Menu',
+        heroSub: 'Carefully prepared dishes to share at any time of the day.',
+        catSpecialties: 'Specialties & Mains',
+        p1Name: 'Seafood Paella',
+        p1Desc: 'Fragrant rice, shrimp, squid, mussels, and house spices.',
+        p2Name: 'Fresh Homemade Pasta',
+        p2Desc: 'Slow-simmered tomato sauce, fresh basil, and parmesan.',
+        p3Name: 'Chef’s Cucina Plate',
+        p3Desc: 'Generous daily selection made for sharing.',
+        catDrinks: 'Drinks',
+        d1Name: 'Freshly Squeezed Orange Juice',
+        d1Desc: 'Squeezed to order.',
+        d2Name: 'Café Crème / Espresso',
+        d2Desc: 'Great for a break or after your meal.',
+        d3Name: 'Mineral Water (50 cl)',
+        d3Desc: 'Served chilled.'
+      },
+      ar: {
+        dir: 'rtl',
+        navHome: 'الرئيسية',
+        navSpirit: 'روحنا',
+        navMenu: 'القائمة',
+        navFind: 'موقعنا',
+        heroTag: 'الشرف · مراكش',
+        heroTitle: 'قائمة كوتشينا',
+        heroSub: 'أطباق محضّرة بعناية لتشاركوها في أي وقت من اليوم.',
+        catSpecialties: 'الأطباق والتخصصات',
+        p1Name: 'باييلا بثمار البحر',
+        p1Desc: 'أرز منكّه مع الجمبري والكلمار والمحار وتوابل خاصة.',
+        p2Name: 'معكرونة طازجة منزلية',
+        p2Desc: 'صلصة طماطم مطبوخة على نار هادئة مع الحبق الطازج والبارميزان.',
+        p3Name: 'طبق الشيف كوتشينا',
+        p3Desc: 'تشكيلة سخية لليوم مناسبة للمشاركة.',
+        catDrinks: 'المشروبات',
+        d1Name: 'عصير برتقال طازج',
+        d1Desc: 'يُعصر عند الطلب.',
+        d2Name: 'قهوة كريم / إسبريسو',
+        d2Desc: 'مثالية للاستراحة أو بعد الوجبة.',
+        d3Name: 'ماء معدني (50 سل)',
+        d3Desc: 'يُقدّم بارداً.'
+      }
+    };
+
+    function setLang(lang, btn) {
+      const t = translations[lang];
+      document.documentElement.lang = lang;
+      document.documentElement.dir = t.dir;
+
+      document.getElementById('nav-home').textContent = t.navHome;
+      document.getElementById('nav-spirit').textContent = t.navSpirit;
+      document.getElementById('nav-menu').textContent = t.navMenu;
+      document.getElementById('nav-find').textContent = t.navFind;
+      document.getElementById('hero-tag').textContent = t.heroTag;
+      document.getElementById('hero-title').textContent = t.heroTitle;
+      document.getElementById('hero-sub').textContent = t.heroSub;
+      document.getElementById('cat-specialties').textContent = t.catSpecialties;
+      document.getElementById('p1-name').textContent = t.p1Name;
+      document.getElementById('p1-desc').textContent = t.p1Desc;
+      document.getElementById('p2-name').textContent = t.p2Name;
+      document.getElementById('p2-desc').textContent = t.p2Desc;
+      document.getElementById('p3-name').textContent = t.p3Name;
+      document.getElementById('p3-desc').textContent = t.p3Desc;
+      document.getElementById('cat-drinks').textContent = t.catDrinks;
+      document.getElementById('d1-name').textContent = t.d1Name;
+      document.getElementById('d1-desc').textContent = t.d1Desc;
+      document.getElementById('d2-name').textContent = t.d2Name;
+      document.getElementById('d2-desc').textContent = t.d2Desc;
+      document.getElementById('d3-name').textContent = t.d3Name;
+      document.getElementById('d3-desc').textContent = t.d3Desc;
+
+      document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+    }
+  </script>
+</body>
+</html>
